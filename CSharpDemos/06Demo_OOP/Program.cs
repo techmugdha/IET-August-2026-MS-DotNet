@@ -50,7 +50,7 @@
     public abstract class SpecialReport : Report
     {
         protected abstract void ReValidate();
-        public override void GenerateReport()
+        public sealed override void GenerateReport()
         {
             Parse();
             Validate();

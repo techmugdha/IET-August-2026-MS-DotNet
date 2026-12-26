@@ -11,7 +11,7 @@
                 int dbChoice = Convert.ToInt32(Console.ReadLine());
 
                 DatabaseFactory factory = new DatabaseFactory();
-                IDatabase someDbObject = factory.GetSomeDatabase(dbChoice);
+                Database someDbObject = factory.GetSomeDatabase(dbChoice);
 
                 Console.WriteLine("Enter choice of dbOperations: 1. Insert, 2. Update, 3. Delete");
                 int opChoice = Convert.ToInt32(Console.ReadLine());
@@ -44,19 +44,43 @@
         }
     }
 
-    public interface IDatabase
+    public abstract class Database
     {
-        void Insert();
-        void Update();
-        void Delete();
+        protected abstract void DoInsert();
+        protected abstract void DoUpdate();
+        protected abstract void DoDelete();
+        protected abstract string GetDatabaseName();
+
+        public Logger _logger = null;
+        public Database()
+        {
+            _logger = Logger.GetLogger();
+        }
+
+        // Wrapper Methods
+        public void Insert()
+        {
+            DoInsert();
+            _logger.Log($"Insert ops done with {GetDatabaseName()}");
+        }
+        public void Update()
+        {
+            DoUpdate();
+            _logger.Log($"Update ops done with {GetDatabaseName()}");
+        }
+        public void Delete()
+        {
+            DoDelete();
+            _logger.Log($"Delete ops done with {GetDatabaseName()}");
+        }
     }
 
     // Factory Design Pattern : Object producing factories
     public class DatabaseFactory
     {
-        public IDatabase GetSomeDatabase(int op)
+        public Database GetSomeDatabase(int op)
         {
-            IDatabase obj = null;
+            Database obj = null;
             switch (op)
             {
                 case 1:
@@ -77,88 +101,102 @@
     }
 
     // Single Responsibilty Principle (SRP) : Logic
-    public class MySqlServer : IDatabase
+    public class MySqlServer : Database
     {
-        private Logger _logger = null;
-        public MySqlServer()
+        //private Logger _logger = null;
+        //public MySqlServer()
+        //{
+        //    //_logger = new Logger();
+        //    _logger = Logger.GetLogger();
+        //}
+        protected override string GetDatabaseName()
         {
-            //_logger = new Logger();
-            _logger = Logger.GetLogger();
+            return "MySql Server";
         }
-        public void Insert()
+        protected override void DoInsert()
         {
             //code here...
             Console.WriteLine("Insert done in MySql Db.");
-            _logger.Log("Insert ops done with MySql Server");
+            //_logger.Log("Insert ops done with MySql Server");
 
         }
-        public void Update()
+        protected override void DoUpdate()
         {
             //code here...
             Console.WriteLine("Update done in MySql Db.");
-            _logger.Log("Update ops done with MySql Server");
+            //_logger.Log("Update ops done with MySql Server");
         }
-        public void Delete()
+        protected override void DoDelete()
         {
             //code here...
             Console.WriteLine("Delete done in MySql Db.");
-            _logger.Log("Delete ops done with MySql Server");
+            //_logger.Log("Delete ops done with MySql Server");
         }
     }
-    public class OracleServer : IDatabase // Logic
+    public class OracleServer : Database // Logic
     {
-        private Logger _logger = null;
-        public OracleServer()
+        //private Logger _logger = null;
+        //public OracleServer()
+        //{
+        //    //_logger = new Logger();
+        //    _logger = Logger.GetLogger();
+        //}
+
+        protected override string GetDatabaseName()
         {
-            //_logger = new Logger();
-            _logger = Logger.GetLogger();
+            return "Oracle Server";
         }
-        public void Insert()
+        protected override void DoInsert()
         {
             //code here...
             Console.WriteLine("Insert done in Oracle Db.");
-            _logger.Log("Insert ops done with Oracle Server");
+            //_logger.Log("Insert ops done with Oracle Server");
 
         }
-        public void Update()
+        protected override void DoUpdate()
         {
             //code here...
             Console.WriteLine("Update done in Oracle Db.");
-            _logger.Log("Update ops done with Oracle Server");
+            //_logger.Log("Update ops done with Oracle Server");
         }
-        public void Delete()
+        protected override void DoDelete()
         {
             //code here...
             Console.WriteLine("Delete done in Oracle Db.");
-            _logger.Log("Delete ops done with Oracle Server");
+            //_logger.Log("Delete ops done with Oracle Server");
         }
     }
 
-    public class MSSqlServer : IDatabase // Logic
+    public class MSSqlServer : Database // Logic
     {
-        private Logger _logger = null;
-        public MSSqlServer()
+        //private Logger _logger = null;
+        //public MSSqlServer()
+        //{
+        //    //_logger = new Logger();
+        //    _logger = Logger.GetLogger();
+        //}
+
+        protected override string GetDatabaseName()
         {
-            //_logger = new Logger();
-            _logger = Logger.GetLogger();
+            return "MS SqlServer";
         }
-        public void Insert()
+        protected override void DoInsert()
         {
             //code here...
             Console.WriteLine("Insert done in MS Sql Db.");
-            _logger.Log("Insert ops done with MS Sql Server");
+            //_logger.Log("Insert ops done with MS Sql Server");
         }
-        public void Update()
+        protected override void DoUpdate()
         {
             //code here...
             Console.WriteLine("Update done in  MS Sql Db.");
-            _logger.Log("Update ops done with MS Sql Server");
+            //_logger.Log("Update ops done with MS Sql Server");
         }
-        public void Delete()
+        protected override void DoDelete()
         {
             //code here...
             Console.WriteLine("Delete done in  MS Sql Db.");
-            _logger.Log("Delete ops done with MS Sql Server");
+            //_logger.Log("Delete ops done with MS Sql Server");
         }
     }
 
@@ -166,14 +204,21 @@
     public class Logger
     {
         private static Logger _logger = new Logger();
+        //private static Logger _logger2 = new Logger();
+        //private static Logger _logger3 = new Logger();
         private Logger()
         {
             Console.WriteLine("Logger object gets created ...");
         }
         public static Logger GetLogger()
-        { 
+        {
             return _logger;
         }
+        //public static Logger[] GetLoggers()
+        //{
+        //    // Pool of Logger objects
+        //    return new Logger[] { _logger, _logger2, _logger3 };
+        //}
         public void Log(string message)
         {
             // there is code of File IO ops :  txt file
