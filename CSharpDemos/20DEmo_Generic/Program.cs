@@ -78,6 +78,7 @@
             y = temp;
         }
 
+        // dynamic keyword
         public T Add<T>(T x, T y)
         {
             dynamic x1 = x;
@@ -86,6 +87,7 @@
             return x1 + y1;
         }
 
+        // out and in keyword
         public void Calculate(in double radius, out double area, out double circumference)
         {
             area = 3.14 * radius * radius;
