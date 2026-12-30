@@ -17,6 +17,8 @@ namespace _28Demo_Reflection
                 Type type = allTypes[i];
                 //Console.WriteLine(type.FullName);// CMath
 
+              object dynamicallyCreatedObject =  asmRef.CreateInstance(type.FullName);
+
                 MethodInfo[] allMethods = type.GetMethods();
 
                 for (int j = 0; j < allMethods.Length; j++)
@@ -30,6 +32,7 @@ namespace _28Demo_Reflection
                     methodSignature = methodSignature + method.ReturnType.ToString() + " " + method.Name + "(";
 
                     ParameterInfo[] allParameters = method.GetParameters();
+
                     for (int k = 0; k < allParameters.Length; k++)
                     {
                        ParameterInfo currentParameter =  allParameters[k];
@@ -49,6 +52,27 @@ namespace _28Demo_Reflection
                     // System.Int32 Sub(System.Int32 x, System.Int32 y)
                     // Type GetType()
 
+         object[] inputArguments = new object[allParameters.Length];
+        for (int l = 0; l < allParameters.Length; l++)
+        {
+            ParameterInfo para =  allParameters[l];
+
+            Console.WriteLine($"Enter input value for parameter {para.Name} of type = {para.ParameterType.ToString()}");
+
+            inputArguments[l] = Convert.ChangeType(Console.ReadLine(),para.ParameterType);
+        }
+
+                   object? result =  type.InvokeMember(
+                       method.Name,
+                       BindingFlags.Public |
+                       BindingFlags.Instance |
+                       BindingFlags.InvokeMethod,
+                       null,
+                       dynamicallyCreatedObject,
+                       inputArguments
+                        //new object[] { 20,10}                      
+                       );
+                    Console.WriteLine($"Result of {method.Name} = {result.ToString()}");
                 }
             }
         }
