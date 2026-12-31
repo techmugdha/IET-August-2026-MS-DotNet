@@ -71,6 +71,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "34Demo_MyORM", "34Demo_MyOR
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "35Demo_CSharpFeatures", "35Demo_CSharpFeatures\35Demo_CSharpFeatures.csproj", "{E417F8FE-CE41-40B0-B974-02278D4AF0E0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "36Demo_CSharpFeatures", "36Demo_CSharpFeatures\36Demo_CSharpFeatures.csproj", "{6E8D50E9-16EF-4AAA-BF89-9C88537925A4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "37Demo_CSharpCollections", "37Demo_CSharpCollections\37Demo_CSharpCollections.csproj", "{EEDA8212-8AF3-4C26-BA88-6016BF70E3DA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "38Demo_GC", "38Demo_GC\38Demo_GC.csproj", "{E86D0D82-C24A-45B0-82F0-629A66C2597C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -213,6 +219,18 @@ Global
 		{E417F8FE-CE41-40B0-B974-02278D4AF0E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E417F8FE-CE41-40B0-B974-02278D4AF0E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E417F8FE-CE41-40B0-B974-02278D4AF0E0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6E8D50E9-16EF-4AAA-BF89-9C88537925A4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E8D50E9-16EF-4AAA-BF89-9C88537925A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E8D50E9-16EF-4AAA-BF89-9C88537925A4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E8D50E9-16EF-4AAA-BF89-9C88537925A4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EEDA8212-8AF3-4C26-BA88-6016BF70E3DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EEDA8212-8AF3-4C26-BA88-6016BF70E3DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EEDA8212-8AF3-4C26-BA88-6016BF70E3DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EEDA8212-8AF3-4C26-BA88-6016BF70E3DA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E86D0D82-C24A-45B0-82F0-629A66C2597C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E86D0D82-C24A-45B0-82F0-629A66C2597C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E86D0D82-C24A-45B0-82F0-629A66C2597C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E86D0D82-C24A-45B0-82F0-629A66C2597C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
