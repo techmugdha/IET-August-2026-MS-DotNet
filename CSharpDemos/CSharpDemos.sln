@@ -83,6 +83,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "38Demo_Connected", "38Demo_
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "40Demo_Disconnected", "40Demo_Disconnected\40Demo_Disconnected.csproj", "{F1E93120-9317-4A87-9AA1-6B430644E3DA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "41Demo_EntityFramework", "41Demo_EntityFramework\41Demo_EntityFramework.csproj", "{24BB3093-1DE4-406B-AAD9-478A009F3F70}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "42Demo_ExeptionHandling", "42Demo_ExeptionHandling\42Demo_ExeptionHandling.csproj", "{BB1ECF57-C35F-4076-A930-AD8CDA69DF0A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -249,6 +253,14 @@ Global
 		{F1E93120-9317-4A87-9AA1-6B430644E3DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F1E93120-9317-4A87-9AA1-6B430644E3DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F1E93120-9317-4A87-9AA1-6B430644E3DA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{24BB3093-1DE4-406B-AAD9-478A009F3F70}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{24BB3093-1DE4-406B-AAD9-478A009F3F70}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{24BB3093-1DE4-406B-AAD9-478A009F3F70}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{24BB3093-1DE4-406B-AAD9-478A009F3F70}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BB1ECF57-C35F-4076-A930-AD8CDA69DF0A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BB1ECF57-C35F-4076-A930-AD8CDA69DF0A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BB1ECF57-C35F-4076-A930-AD8CDA69DF0A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BB1ECF57-C35F-4076-A930-AD8CDA69DF0A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

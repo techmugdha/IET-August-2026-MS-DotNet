@@ -18,10 +18,11 @@
 
             //using block
 
-            using (Demo demo = new Demo())
-            {
-                demo.Show();
-            }
+            //using (Demo demo = new Demo())
+            //{
+            //    Console.WriteLine($"Gen : {GC.GetGeneration(demo)}") ;
+            //    demo.Show();
+            //}
             //using (FileStream fs = new FileStream())
             //{
             //    using (StreamWriter  writer = new StreamWriter() )
@@ -33,7 +34,11 @@
             //    //fs.Close();
             //}
 
-                Console.ReadKey();
+            Console.WriteLine($"{GC.MaxGeneration}");
+            //GC.Collect(2);
+
+
+            Console.ReadKey();
         }
     }
 
